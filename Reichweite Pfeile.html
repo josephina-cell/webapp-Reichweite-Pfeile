@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Berechnung der horizontalen Entfernung</title>
+<style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    label { display: block; margin-top: 10px; }
+    input { margin-top: 5px; padding: 5px; width: 100px; }
+    button { margin-top: 15px; padding: 10px 15px; }
+    .result { margin-top: 20px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h2>Berechnung der horizontalen Entfernung bei gegebener Zielhöhe</h2>
+
+<label>V₀ (m/s):
+    <input type="number" id="V0" step="any">
+</label>
+
+<label>α₀ (Grad):
+    <input type="number" id="alpha0" step="any">
+</label>
+
+<label>h (Abschusshöhe in m):
+    <input type="number" id="h" step="any">
+</label>
+
+<label>hₛ (Zielhöhe in m):
+    <input type="number" id="hs" step="any">
+</label>
+<button onclick="calculate() ">Berechnen</button>
+‹div class="result" id="output"></div>
+‹script>
+function calculate() {
+const g = 9.81; // m/s2
+const V0 = parseFloat(document.getElementById("V0"). value);
+const
+alphaDeg = parseFloat(document.getElementById("alpha0"). value) ;
+const
+h = parseFloat(document.getElementById("h"). value);
+const hs = parseFloat(document.getElementById("hs"). value);
+if (isNaN(V0)|| isNaN(alphaDeg)|| isNaN(h) | isNaN(hs)) {
+document.getElementById("output"). innerText = "Bitte alle Felder ausfüllen!";
+return;
+}
+const
+alpha = alphaDeg * Math.PI / 180; 
+
+const factor = 2 / g;
+const b = factor * Math. tan(alpha) * Math.pow(V0 * Math.cos (alpha), 2);
+const c = factor * (h - hs) * Math.pow(V0 * Math.cos(alpha), 2);
+const discriminant = Math.pow(b/2, 2) - c;
+if (discriminant < 0) {
+document getElementById("output"). innerText = "Keine reale positive Nullstelle vorhanden.";
+return;
+}
+const sqrtDisc = Math.sqrt (discriminant);
+const x1 = -b/2 + sqrtDisc;
+const x2 = -b/2 - sqrtDisc;
+
+const positiveRoot = Math.max (x1, x2);
+document getElementById("output"). innerText = "Horizontale Entfernung:${positiveRoot.toFixed(3)} m';
+}
+</script>
+</body> </html>
